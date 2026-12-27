@@ -1,0 +1,67 @@
+{
+  "packet_source": "Simulated IPv4/TCP framing with real TLS records from Python/OpenSSL",
+  "destination_ip": "192.0.2.20",
+  "destination_port": 443,
+  "failed_handshake": {
+    "client_port": 51001,
+    "requested_hostname": "portal.example.test",
+    "first_frame": 1,
+    "tls_record_frames": [
+      {
+        "direction": "client to server",
+        "first_frame": 4,
+        "last_frame": 5
+      },
+      {
+        "direction": "server to client",
+        "first_frame": 6,
+        "last_frame": 8
+      },
+      {
+        "direction": "client to server",
+        "first_frame": 9,
+        "last_frame": 9
+      }
+    ],
+    "verification_error": {
+      "verify_code": 62,
+      "message": "Hostname mismatch, certificate is not valid for 'portal.example.test'."
+    }
+  },
+  "misbound_certificate_san": "X509v3 Subject Alternative Name: \n    DNS:staging.example.test",
+  "successful_retest": {
+    "client_port": 51002,
+    "requested_hostname": "portal.example.test",
+    "first_frame": 10,
+    "tls_record_frames": [
+      {
+        "direction": "client to server",
+        "first_frame": 13,
+        "last_frame": 14
+      },
+      {
+        "direction": "server to client",
+        "first_frame": 15,
+        "last_frame": 17
+      },
+      {
+        "direction": "client to server",
+        "first_frame": 18,
+        "last_frame": 18
+      },
+      {
+        "direction": "server to client",
+        "first_frame": 19,
+        "last_frame": 19
+      }
+    ],
+    "tls_version": "TLSv1.3",
+    "verified_san": [
+      [
+        "DNS",
+        "portal.example.test"
+      ]
+    ]
+  },
+  "packet_count": 19
+}
